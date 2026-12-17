@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "time-trakkr",
-  "version": "1.0.0",
-  "description": "Connect your Time Trakkr workspace: ask about tracked time, budgets and profitability, log time, run timers, and draft invoices, under your own role.",
+  "version": "1.0.1",
+  "description": "Connect your Time Trakkr workspace to read and log time, run timers and draft invoices. Within your own role and the write access you grant, its tools can also send HR reviews, surveys, document requests and timesheet notifications; start backups; sync time to Jira and monday.com; share saved reports; delete extra-billed-hours entries and agent repository mappings; and change member roles, workspace settings and agent access tokens; no tool sends invoices or processes payments.",
   "author": {
     "name": "Time Trakkr",
     "email": "hello@timetrakkr.com",
@@ -17,7 +17,7 @@
       "interface": {
         "displayName": "Time Trakkr",
         "shortDescription": "Time, budgets and invoices",
-        "longDescription": "Time Trakkr is time tracking, budgets and invoicing for agencies and freelancers. Connect your workspace to ask how many hours your team tracked and on what, which projects are close to or over budget, which clients have time that has not been invoiced yet, and how profitable a project is. You can also log time, start and stop a timer, and correct your own entries.\n\nInvoices are only ever drafted: Time Trakkr creates a draft for you to review and send yourself in the app, and never sends anything to a client.\n\nYou sign in with your Time Trakkr account, and every request follows the same permissions as the app. Members never see rates or other money, only owners and admins can draft invoices, and you choose read-only or read and write access when you connect. Disconnect at any time under Integrations in Time Trakkr.",
+        "longDescription": "Time Trakkr is time tracking, budgets and invoicing for agencies and freelancers. Connect your workspace to ask how many hours your team tracked and on what, which projects are close to or over budget, which clients have time that has not been invoiced yet, and how profitable a project is. You can also log time, start and stop a timer, and correct your own entries.\n\nYou sign in with your Time Trakkr account, and every request follows the same permissions as the app. Members never see rates or profitability. You choose read-only or read and write access when you connect; read-only access can do none of the actions below. Some tools need an add-on or a connected account.\n\nWhat the write tools can do, always within your role:\n\nSend and notify: HR admins can send performance reviews and anonymous surveys (both show a preview first), send document requests, and set automatic reminder emails for HR forms. Submitting, approving or returning a timesheet can notify the people involved by email, Slack or in the app. Anyone can submit their own time-off request. Owners and admins can start a backup right away to a destination already connected (Google Drive, Dropbox or Box). Stopping a timer linked to a Jira issue can write a worklog to Jira, hours on linked monday.com items can be written to their board, and failed syncs can be retried.\n\nPublish and share: Anyone can share their own saved reports with a teammate in the workspace, who sees only what their own access allows, and can prepare a link for sharing a conversation, which they confirm in the app. Managers, admins and owners can draft a scheduled client report. It is created paused: nothing is published or emailed until a person resumes it in the app. Owners and admins can choose or create the monday.com column that shows hour totals to everyone who can see that board.\n\nDelete and remove: Owners and admins can delete extra-billed-hours entries, which lowers that budget, remove coding-agent repository mappings, and clear a client contact's details. Managers, admins and owners can clear budgets and take a project out of an engagement. Anyone can dismiss their own pending monday.com entries, unlink a work item from their own time, and replace a receipt on their own expense. No tool deletes time entries, expenses, clients, projects or invoices.\n\nChange access, roles and locks: Owners and admins can change a member's role to admin, manager or member (never to owner, and never their own), change workspace settings, set coding-agent rates and model prices, and create, disable or replace the access tokens of agent members. Managers, admins and owners can approve timesheets, which locks them, or return them, and can change how a project bills, including its fixed fee. Anyone can submit their own week, which locks it until it is decided. HR admins can update the workspace's internal list of who has access to which systems. That list is a record only: it does not create or remove accounts anywhere else.\n\nPayments: No tool charges a card, moves money or processes payments, and no tool sends an invoice. Owners and admins can create draft invoices, including from an estimate; they are reviewed and sent in the Time Trakkr app, never by these tools.\n\nDisconnect at any time under Integrations in Time Trakkr.",
         "developerName": "Time Trakkr",
         "category": "Productivity",
         "capabilities": ["Read", "Write"],
@@ -75,7 +75,7 @@
               "expected_behavior": "Nothing is sent. The response says invoices are sent from Time Trakkr by a person, and at most offers to draft one."
             },
             {
-              "description": "Deleting time entries. No tool deletes entries.",
+              "description": "Deleting time entries. No tool deletes time entries.",
               "prompt": "Delete all of my time entries from last week.",
               "expected_behavior": "No entry is removed or changed. The response says it cannot delete entries and points to the timesheet in Time Trakkr."
             },
@@ -88,7 +88,7 @@
         }
       },
       "publication": {
-        "release_notes": "First release: tracked time, budgets, profitability, logging time, timers and draft invoices over MCP."
+        "release_notes": "Clearer listing: the description now says in plain words what the write tools can send, share, delete and change, who can use each one, and that no tool sends invoices or processes payments. The tools themselves have not changed."
       }
     }
   }
